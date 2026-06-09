@@ -1,0 +1,248 @@
+﻿:root {
+  color-scheme: dark;
+  --bg: #f0f5ff;
+  --surface: #ffffff;
+  --surface-strong: #e2e8f0;
+  --text: #102a43;
+  --muted: #52606d;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --border: rgba(16, 42, 67, 0.12);
+  --shadow: 0 24px 80px rgba(16, 42, 67, 0.08);
+}
+
+body.dark-theme {
+  --bg: #07141e;
+  --surface: #0f172a;
+  --surface-strong: #14263a;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --border: rgba(226, 232, 240, 0.15);
+  --shadow: 0 24px 80px rgba(15, 23, 42, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, rgba(37, 99, 235, 0.12), transparent 25%), var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.language-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.language-picker select {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--text);
+  padding: 10px 14px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 2.8vw, 3rem);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 540px;
+}
+
+.theme-button,
+.action-button,
+.secondary-button,
+.tab-button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-button,
+.action-button {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.tab-button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+}
+
+.tab-button.active {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+
+.theme-button:hover,
+.action-button:hover,
+.secondary-button:hover,
+.tab-button:hover {
+  transform: translateY(-1px);
+}
+
+.box {
+  margin-top: 20px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.greeting-box p,
+.examples-box p,
+.controls-box p,
+.auth-message {
+  color: var(--muted);
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#nameInput,
+.auth-form input,
+.language-picker select {
+  min-width: 240px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.auth-form {
+  margin-top: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  gap: 8px;
+}
+
+.form-row label {
+  font-size: 0.95rem;
+}
+
+.cookies-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-top: 18px;
+}
+
+.cookie-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+}
+
+.cookie-card strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.cookie-card code {
+  display: block;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--text);
+  overflow-x: auto;
+}
+
+.cookie-output {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--surface-strong);
+  color: var(--text);
+  white-space: pre-wrap;
+  min-height: 120px;
+}
+
+.footer {
+  margin-top: 26px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field-row,
+  .hero-actions,
+  .auth-tabs {
+    flex-direction: column;
+  }
+}
