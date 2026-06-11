@@ -1,4 +1,6 @@
-﻿const cookieNames = {
+﻿// Nomes usados para armazenar cookies de forma consistente
+// Isso ajuda a evitar erros quando acessamos cookies em diferentes funções
+const cookieNames = {
   theme: 'theme',
   visitCount: 'visitCount',
   visitorName: 'visitorName',
@@ -8,6 +10,8 @@
   language: 'language'
 };
 
+// Objetos de tradução para cada idioma suportado
+// As chaves aqui são usadas por data-i18n e pela função translate()
 const translations = {
   'pt-BR': {
     pageTitle: 'Exemplos de Cookies',
@@ -143,6 +147,7 @@ const translations = {
   }
 };
 
+// Referências aos elementos HTML usados no script
 const themeToggle = document.getElementById('themeToggle');
 const greeting = document.getElementById('greeting');
 const nameInput = document.getElementById('nameInput');
@@ -162,9 +167,11 @@ const accountPassword = document.getElementById('accountPassword');
 const confirmPasswordRow = document.getElementById('confirmPasswordRow');
 const accountPasswordConfirm = document.getElementById('accountPasswordConfirm');
 
+// Estado atual do modo de autenticação e do idioma selecionado
 let currentMode = 'register';
 let currentLanguage = 'pt-BR';
 
+// Cria ou atualiza um cookie com nome, valor e tempo de expiração
 function setCookie(name, value, days = 365) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
   document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; expires=${expires}; path=/`;
@@ -184,6 +191,7 @@ function deleteCookie(name) {
   document.cookie = `${encodeURIComponent(name)}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
 }
 
+// Retorna todos os cookies salvos no navegador como uma lista de strings
 function getAllCookies() {
   return document.cookie.split('; ').filter(Boolean).map(cookieString => {
     const [cookieName, ...cookieValue] = cookieString.split('=');
@@ -191,11 +199,13 @@ function getAllCookies() {
   });
 }
 
+// Localiza o texto correspondente ao idioma atual e aplica substituições
 function translate(key, replacements = {}) {
   const value = translations[currentLanguage]?.[key] || translations['pt-BR'][key] || '';
   return Object.keys(replacements).reduce((text, token) => text.replace(`{${token}}`, replacements[token]), value);
 }
 
+// Atualiza os textos da página para o idioma selecionado
 function translatePage() {
   document.documentElement.lang = currentLanguage;
   document.querySelectorAll('[data-i18n]').forEach(element => {
@@ -212,11 +222,13 @@ function translatePage() {
   logoutButton.textContent = translate('logoutButton');
 }
 
+// Retorna o texto do botão de tema com base no tema atual salvo no cookie
 function currentThemeText() {
   const theme = getCookie(cookieNames.theme) || 'light';
   return theme === 'dark' ? translate('themeButtonLight') : translate('themeButtonDark');
 }
 
+// Aplica o tema claro/escuro ao body usando classe CSS
 function applyTheme(theme) {
   if (theme === 'dark') {
     document.body.classList.add('dark-theme');
@@ -226,17 +238,20 @@ function applyTheme(theme) {
   themeToggle.textContent = currentThemeText();
 }
 
+// Lê o tema salvo no cookie e aplica automaticamente na página
 function loadTheme() {
   const savedTheme = getCookie(cookieNames.theme) || 'light';
   applyTheme(savedTheme);
 }
 
+// Define o idioma atual, salva em cookie e atualiza a interface
 function setLanguage(lang) {
   currentLanguage = lang;
   setCookie(cookieNames.language, lang, 365);
   translatePage();
 }
 
+// Atualiza a mensagem de saudação exibida ao usuário
 function updateGreeting() {
   const authUser = getCookie(cookieNames.authUser);
   const savedName = getCookie(cookieNames.visitorName);
@@ -255,10 +270,12 @@ function updateGreeting() {
     }
   }
 
+  // Atualiza o contador de visitas no cookie
   setCookie(cookieNames.visitCount, nextCount.toString(), 365);
   updateAuthStatus();
 }
 
+// Atualiza a interface de autenticação dependendo se o usuário está logado
 function updateAuthStatus() {
   const authUser = getCookie(cookieNames.authUser);
   if (authUser) {
@@ -276,6 +293,7 @@ function updateAuthStatus() {
   }
 }
 
+// Alterna a aba entre cadastro e login
 function switchAuthMode(mode) {
   currentMode = mode;
   registerTab.classList.toggle('active', mode === 'register');
@@ -284,6 +302,7 @@ function switchAuthMode(mode) {
   authSubmitButton.textContent = translate(mode === 'register' ? 'registerTab' : 'loginTab');
 }
 
+// Registra uma nova conta salvando usuário e senha em cookies
 function handleRegister() {
   const username = accountUsername.value.trim();
   const password = accountPassword.value;
@@ -308,6 +327,7 @@ function handleRegister() {
   accountPasswordConfirm.value = '';
 }
 
+// Faz login comparando os dados digitados com os cookies salvos
 function handleLogin() {
   const username = accountUsername.value.trim();
   const password = accountPassword.value;
@@ -326,6 +346,7 @@ function handleLogin() {
   authMessage.textContent = translate('loginFail');
 }
 
+// Escolhe se deve registrar ou fazer login, com base na aba ativa
 function handleAuthSubmit() {
   if (currentMode === 'register') {
     handleRegister();
@@ -334,6 +355,7 @@ function handleAuthSubmit() {
   }
 }
 
+// Faz logout removendo o cookie de usuário autenticado
 function logout() {
   deleteCookie(cookieNames.authUser);
   authMessage.textContent = translate('logoutSuccess');
@@ -341,6 +363,7 @@ function logout() {
   updateGreeting();
 }
 
+// Salva o nome do visitante em cookie para personalizar a saudação
 function saveName() {
   const name = nameInput.value.trim();
   if (!name) {
@@ -352,6 +375,7 @@ function saveName() {
   alert(translate('savedNameAlert'));
 }
 
+// Exibe todos os cookies atuais no campo de saída
 function showCookies() {
   const allCookies = getAllCookies();
   if (!allCookies.length) {
@@ -361,6 +385,7 @@ function showCookies() {
   cookieOutput.textContent = allCookies.join('\n');
 }
 
+// Remove todos os cookies visíveis e recarrega a página
 function clearCookies() {
   const allCookies = getAllCookies();
   allCookies.forEach(cookiePair => {
@@ -382,6 +407,7 @@ themeToggle.addEventListener('click', () => {
   applyTheme(nextTheme);
 });
 
+// Conecta os botões e controles do HTML às funções JavaScript
 saveNameButton.addEventListener('click', saveName);
 showCookiesButton.addEventListener('click', showCookies);
 clearCookiesButton.addEventListener('click', clearCookies);
@@ -391,6 +417,7 @@ authSubmitButton.addEventListener('click', handleAuthSubmit);
 logoutButton.addEventListener('click', logout);
 languageSelect.addEventListener('change', event => setLanguage(event.target.value));
 
+// Inicializa a página depois que o HTML estiver carregado
 window.addEventListener('DOMContentLoaded', () => {
   const savedLanguage = getCookie(cookieNames.language) || 'pt-BR';
   currentLanguage = savedLanguage;

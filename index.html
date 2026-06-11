@@ -7,16 +7,20 @@
   <link rel="stylesheet" href="CSS/style.css" />
 </head>
 <body>
+  <!-- Estrutura principal da página -->
   <main class="container">
+    <!-- Cabeçalho com título, descrição, botão de tema e seletor de idioma -->
     <header class="hero">
       <div>
         <h1 data-i18n="pageTitle">Exemplos de Cookies</h1>
         <p data-i18n="pageDescription">Aprenda como usar cookies para salvar tema, preferências e saudações personalizadas.</p>
       </div>
       <div class="hero-actions">
+        <!-- O botão alterna entre tema claro e escuro -->
         <button id="themeToggle" class="theme-button">Alternar tema</button>
         <label class="language-picker">
           <span data-i18n="languageLabel">Idioma</span>
+          <!-- Seletor de idioma muda o texto da página e salva preferência em cookie -->
           <select id="languageSelect">
             <option value="pt-BR">Português</option>
             <option value="en-US">English</option>
@@ -26,18 +30,22 @@
       </div>
     </header>
 
+    <!-- Seção que mostra a saudação personalizada ao usuário -->
     <section class="box greeting-box">
       <h2 data-i18n="greetingTitle">Saudação</h2>
       <p id="greeting">Carregando saudação...</p>
       <div class="field-row">
+        <!-- Entrada de texto para salvar o nome do visitante em cookie -->
         <input id="nameInput" type="text" placeholder="Digite seu nome" autocomplete="off" data-i18n-placeholder="namePlaceholder" />
         <button id="saveNameButton" class="action-button" data-i18n="saveNameButton">Salvar nome</button>
       </div>
     </section>
 
+    <!-- Seção de autenticação com cadastro e login -->
     <section class="box auth-box">
       <h2 data-i18n="accountTitle">Conta</h2>
       <div class="auth-tabs">
+        <!-- Abas para alternar entre cadastro e login -->
         <button id="registerTab" class="tab-button active" data-mode="register" data-i18n="registerTab">Cadastrar</button>
         <button id="loginTab" class="tab-button" data-mode="login" data-i18n="loginTab">Login</button>
       </div>
@@ -55,13 +63,16 @@
           <input id="accountPasswordConfirm" type="password" autocomplete="new-password" />
         </div>
         <div class="field-row">
+          <!-- Botão envia o formulário para registrar ou fazer login -->
           <button id="authSubmitButton" type="button" class="action-button" data-i18n="registerTab">Cadastrar</button>
+          <!-- Botão de logout aparece somente quando o usuário estiver logado -->
           <button id="logoutButton" type="button" class="secondary-button hidden" data-i18n="logoutButton">Sair</button>
         </div>
       </form>
       <p id="authMessage" class="auth-message">&nbsp;</p>
     </section>
 
+    <!-- Seção de exemplos de cookies que aparecem na tela -->
     <section class="box examples-box">
       <h2 data-i18n="examplesTitle">Exemplos de cookies</h2>
       <p data-i18n="examplesDescription">Abaixo você pode ver como cookies armazenam informações no navegador e são lidos no próximo acesso.</p>
@@ -94,6 +105,7 @@
       </div>
     </section>
 
+    <!-- Seção com controles para mostrar e limpar cookies -->
     <section class="box controls-box">
       <h2 data-i18n="controlsTitle">Controles</h2>
       <p data-i18n="controlsDescription">Use os botões abaixo para ver os cookies atuais e limpar tudo.</p>

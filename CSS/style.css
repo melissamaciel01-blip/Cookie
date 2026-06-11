@@ -1,4 +1,5 @@
-﻿:root {
+﻿/* Variáveis de tema e cores usadas em todo o site */
+:root {
   color-scheme: dark;
   --bg: #f0f5ff;
   --surface: #ffffff;
@@ -11,6 +12,7 @@
   --shadow: 0 24px 80px rgba(16, 42, 67, 0.08);
 }
 
+/* Tema escuro: muda as variáveis de cor quando a classe body.dark-theme existe */
 body.dark-theme {
   --bg: #07141e;
   --surface: #0f172a;
@@ -23,10 +25,12 @@ body.dark-theme {
   --shadow: 0 24px 80px rgba(15, 23, 42, 0.4);
 }
 
+/* Reset básico para bordas e espaçamento */
 * {
   box-sizing: border-box;
 }
 
+/* Estilo base do corpo da página */
 body {
   margin: 0;
   min-height: 100vh;
@@ -35,12 +39,14 @@ body {
   color: var(--text);
 }
 
+/* Container centralizado que limita a largura do conteúdo */
 .container {
   max-width: 1024px;
   margin: 0 auto;
   padding: 28px 20px 40px;
 }
 
+/* Cabeçalho principal com título, descrição e controles */
 .hero {
   display: flex;
   justify-content: space-between;
@@ -60,6 +66,7 @@ body {
   align-items: center;
 }
 
+/* Seletor de idioma tem estilo próprio para ficar agradável */
 .language-picker {
   display: flex;
   align-items: center;
@@ -87,6 +94,7 @@ body {
   max-width: 540px;
 }
 
+/* Botões com estilo compartilhado */
 .theme-button,
 .action-button,
 .secondary-button,
@@ -130,6 +138,7 @@ body {
   transform: translateY(-1px);
 }
 
+/* Cartões e blocos de seção */
 .box {
   margin-top: 20px;
   padding: 24px;
@@ -139,6 +148,7 @@ body {
   box-shadow: var(--shadow);
 }
 
+/* Texto secundário em várias seções */
 .greeting-box p,
 .examples-box p,
 .controls-box p,
@@ -153,6 +163,7 @@ body {
   margin-top: 16px;
 }
 
+/* Estilo comum para campos de entrada e seletor */
 #nameInput,
 .auth-form input,
 .language-picker select {
@@ -185,6 +196,7 @@ body {
   font-size: 0.95rem;
 }
 
+/* Grade de cartões que explicam os cookies usados */
 .cookies-grid {
   display: grid;
   gap: 16px;
