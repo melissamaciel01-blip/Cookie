@@ -3,124 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exemplos de Cookies</title>
+  <title>Objetos JavaScript</title>
   <link rel="stylesheet" href="CSS/style.css" />
 </head>
 <body>
-  <!-- Estrutura principal da página -->
-  <main class="container">
-    <!-- Cabeçalho com título, descrição, botão de tema e seletor de idioma -->
-    <header class="hero">
-      <div>
-        <h1 data-i18n="pageTitle">Exemplos de Cookies</h1>
-        <p data-i18n="pageDescription">Aprenda como usar cookies para salvar tema, preferências e saudações personalizadas.</p>
-      </div>
-      <div class="hero-actions">
-        <!-- O botão alterna entre tema claro e escuro -->
-        <button id="themeToggle" class="theme-button">Alternar tema</button>
-        <label class="language-picker">
-          <span data-i18n="languageLabel">Idioma</span>
-          <!-- Seletor de idioma muda o texto da página e salva preferência em cookie -->
-          <select id="languageSelect">
-            <option value="pt-BR">Português</option>
-            <option value="en-US">English</option>
-            <option value="es-ES">Español</option>
-          </select>
-        </label>
-      </div>
-    </header>
+  <h1>Objetos JavaScript</h1>
 
-    <!-- Seção que mostra a saudação personalizada ao usuário -->
-    <section class="box greeting-box">
-      <h2 data-i18n="greetingTitle">Saudação</h2>
-      <p id="greeting">Carregando saudação...</p>
-      <div class="field-row">
-        <!-- Entrada de texto para salvar o nome do visitante em cookie -->
-        <input id="nameInput" type="text" placeholder="Digite seu nome" autocomplete="off" data-i18n-placeholder="namePlaceholder" />
-        <button id="saveNameButton" class="action-button" data-i18n="saveNameButton">Salvar nome</button>
-      </div>
-    </section>
+  <script>
+    const pessoa = {
+      nome: "João",
+      idade: 30,
+      saudacao: function() {
+        console.log("Olá, meu nome é " + this.nome);
+      }
+    };
 
-    <!-- Seção de autenticação com cadastro e login -->
-    <section class="box auth-box">
-      <h2 data-i18n="accountTitle">Conta</h2>
-      <div class="auth-tabs">
-        <!-- Abas para alternar entre cadastro e login -->
-        <button id="registerTab" class="tab-button active" data-mode="register" data-i18n="registerTab">Cadastrar</button>
-        <button id="loginTab" class="tab-button" data-mode="login" data-i18n="loginTab">Login</button>
-      </div>
-      <form id="authForm" class="auth-form">
-        <div class="form-row">
-          <label for="accountUsername" data-i18n="usernameLabel">Usuário</label>
-          <input id="accountUsername" type="text" autocomplete="username" />
-        </div>
-        <div class="form-row">
-          <label for="accountPassword" data-i18n="passwordLabel">Senha</label>
-          <input id="accountPassword" type="password" autocomplete="current-password" />
-        </div>
-        <div id="confirmPasswordRow" class="form-row hidden">
-          <label for="accountPasswordConfirm" data-i18n="confirmPasswordLabel">Confirmar senha</label>
-          <input id="accountPasswordConfirm" type="password" autocomplete="new-password" />
-        </div>
-        <div class="field-row">
-          <!-- Botão envia o formulário para registrar ou fazer login -->
-          <button id="authSubmitButton" type="button" class="action-button" data-i18n="registerTab">Cadastrar</button>
-          <!-- Botão de logout aparece somente quando o usuário estiver logado -->
-          <button id="logoutButton" type="button" class="secondary-button hidden" data-i18n="logoutButton">Sair</button>
-        </div>
-      </form>
-      <p id="authMessage" class="auth-message">&nbsp;</p>
-    </section>
-
-    <!-- Seção de exemplos de cookies que aparecem na tela -->
-    <section class="box examples-box">
-      <h2 data-i18n="examplesTitle">Exemplos de cookies</h2>
-      <p data-i18n="examplesDescription">Abaixo você pode ver como cookies armazenam informações no navegador e são lidos no próximo acesso.</p>
-      <div class="cookies-grid">
-        <div class="cookie-card">
-          <strong>theme</strong>
-          <p data-i18n="cookieTheme">Guarda o tema atual do site.</p>
-          <code>theme=dark</code>
-        </div>
-        <div class="cookie-card">
-          <strong>visitCount</strong>
-          <p data-i18n="cookieVisitCount">Conta quantas vezes você entrou no site.</p>
-          <code>visitCount=2</code>
-        </div>
-        <div class="cookie-card">
-          <strong>visitorName</strong>
-          <p data-i18n="cookieVisitorName">Guarda o seu nome para saudação personalizada.</p>
-          <code>visitorName=Maria</code>
-        </div>
-        <div class="cookie-card">
-          <strong>authUser</strong>
-          <p data-i18n="cookieAuthUser">Guarda o usuário autenticado.</p>
-          <code>authUser=joao</code>
-        </div>
-        <div class="cookie-card">
-          <strong>language</strong>
-          <p data-i18n="cookieLanguage">Guarda o idioma selecionado.</p>
-          <code>language=pt-BR</code>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seção com controles para mostrar e limpar cookies -->
-    <section class="box controls-box">
-      <h2 data-i18n="controlsTitle">Controles</h2>
-      <p data-i18n="controlsDescription">Use os botões abaixo para ver os cookies atuais e limpar tudo.</p>
-      <div class="field-row">
-        <button id="showCookiesButton" class="action-button" data-i18n="showCookiesButton">Mostrar cookies</button>
-        <button id="clearCookiesButton" class="secondary-button" data-i18n="clearCookiesButton">Limpar cookies</button>
-      </div>
-      <pre id="cookieOutput" class="cookie-output" data-i18n="cookieOutput">Nenhum cookie exibido ainda.</pre>
-    </section>
-
-    <footer class="footer">
-      <p data-i18n="footerText">Site de exemplo criado para demonstrar cookies e persistência de tema.</p>
-    </footer>
-  </main>
-
-  <script src="js/style.js"></script>
+    pessoa.saudacao();
+  </script>
 </body>
 </html>
